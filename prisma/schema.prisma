@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  sourceUrl     String   // HLS .m3u8 URL or YouTube URL or file URL
+  type          String   // "LIVE" | "VOD" | "YOUTUBE"
+  isLive        Boolean  @default(false)
+  isPublic      Boolean  @default(true)
+  viewCount     Int      @default(0)
+  thumbnailUrl  String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  // when a live ends and is saved as VOD, link to the recorded file path
+  recordingPath String?
+}

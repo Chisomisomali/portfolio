@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --ns-yellow: #f59e0b; /* amber-500 */
+  --ns-yellow-600: #d97706;
+  --ns-purple: #7c3aed; /* violet-600 */
+  --ns-purple-700: #6d28d9;
+}
+
+html, body {
+  height: 100%;
+}
+
+.btn {
+  @apply inline-flex items-center gap-2 rounded-md px-4 py-2 font-medium transition-colors;
+}
+.btn-primary {
+  background: var(--ns-purple);
+  color: white;
+}
+.btn-primary:hover { background: var(--ns-purple-700); }
+
+.card {
+  @apply rounded-xl border border-black/5 bg-white shadow-sm;
+}
+
+.text-brand {
+  background: linear-gradient(90deg, var(--ns-yellow), var(--ns-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+input, select, textarea {
+  @apply rounded-md border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-purple-300;
+}
+
+label { @apply text-sm font-medium text-gray-700; }
